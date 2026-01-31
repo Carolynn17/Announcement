@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diocese of Soroti - Maintenance</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #2e3090;
+            --secondary-purple: #8f00ad;
+            --accent-red: #e72129;
+            --accent-brown: #8b6252;
+            --text-dark: #2B2B2B;
+            --light-gray: #f4f2f3;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f0f4f8 0%, #e1e8f0 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: var(--text-dark);
+        }
+        
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(31, 60, 136, 0.15);
+            overflow: hidden;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            border: 1px solid rgba(31, 60, 136, 0.1);
+        }
+        
+        .header {
+            margin-bottom: 10px;
+            position: relative;
+        }
+        
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+        
+        .logo-circle {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-purple) 100%);
+            color: white;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 20px rgba(31, 60, 136, 0.3);
+            border: 4px solid var(--accent-brown);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo-circle:before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(45deg, var(--accent-red), var(--accent-brown), var(--primary-blue));
+            z-index: -1;
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+        
+        .church-name {
+            color: var(--primary-blue);
+            font-size: 2.4rem;
+            font-weight: 800;
+            text-align: center;
+            line-height: 1.1;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        
+        .church-subtitle {
+            color: var(--secondary-purple);
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+            letter-spacing: 1.2px;
+        }
+        
+        .maintenance-icon {
+            font-size: 3.5rem;
+            color: var(--accent-red);
+            margin: 25px 0;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { 
+                transform: scale(1); 
+                text-shadow: 0 0 0 rgba(196, 22, 28, 0.7);
+            }
+            50% { 
+                transform: scale(1.1); 
+                text-shadow: 0 0 15px rgba(196, 22, 28, 0.7);
+            }
+            100% { 
+                transform: scale(1); 
+                text-shadow: 0 0 0 rgba(196, 22, 28, 0.7);
+            }
+        }
+        
+        .maintenance-title {
+            color: var(--primary-blue);
+            font-size: 2.6rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .maintenance-title:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--accent-red), var(--accent-brown));
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .maintenance-message {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            color: var(--text-dark);
+            margin-bottom: 25px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .highlight {
+            color: var(--primary-blue);
+            font-weight: 700;
+            background-color: rgba(31, 60, 136, 0.1);
+            padding: 4px 10px;
+            border-radius: 6px;
+            border-left: 4px solid var(--accent-red);
+        }
+        
+        .content-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .content-card {
+            flex: 1;
+            min-width: 250px;
+            background-color: var(--light-gray);
+            border-radius: 10px;
+            padding: 25px;
+            text-align: left;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid var(--secondary-purple);
+            transition: transform 0.3s ease;
+        }
+        
+        .content-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-title {
+            color: var(--primary-blue);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card-icon {
+            color: var(--accent-red);
+            font-size: 1.5rem;
+        }
+        
+        .card-content {
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        .card-content ul {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+        
+        .card-content li {
+            margin-bottom: 8px;
+        }
+        
+        .countdown-container {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-purple) 100%);
+            border-radius: 12px;
+            padding: 35px 25px;
+            margin: 30px 0;
+            box-shadow: 0 8px 25px #8f00ad33;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+        
+        .countdown-title {
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+        
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .countdown-item {
+            background-color: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 25px 15px;
+            min-width: 110px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .countdown-value {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        
+        .countdown-label {
+            font-size: 1rem;
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+        
+        .contact-info {
+            background-color: var(--light-gray);
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 30px;
+            text-align: left;
+            border-left: 5px solid var(--accent-brown);
+        }
+        
+        .contact-title {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: var(--primary-blue);
+            font-weight: 700;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .contact-details {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 10px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            min-width: 240px;
+            flex: 1;
+        }
+        
+        .contact-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .contact-icon {
+            color: white;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-purple) 100%);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+        
+        .contact-text {
+            flex-grow: 1;
+        }
+        
+        .contact-label {
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            color: #666;
+            font-size: 0.95rem;
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid rgba(31, 60, 136, 0.2);
+            width: 100%;
+        }
+        
+        .footer a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+            color: var(--accent-red);
+        }
+        
+        .prayer-section {
+            background: linear-gradient(135deg, rgba(139, 90, 43, 0.1) 0%, rgba(196, 22, 28, 0.05) 100%);
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 30px;
+            font-style: italic;
+            color: var(--text-dark);
+            border-left: 4px solid var(--accent-brown);
+        }
+        
+        .prayer-title {
+            color: var(--secondary-purple);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+            font-style: normal;
+        }
+        
+        .quote {
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        .verse {
+            text-align: right;
+            margin-top: 10px;
+            color: var(--accent-brown);
+            font-weight: 600;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 25px;
+            }
+            
+            .church-name {
+                font-size: 2rem;
+            }
+            
+            .maintenance-title {
+                font-size: 2.2rem;
+            }
+            
+            .maintenance-message {
+                font-size: 1.1rem;
+            }
+            
+            .countdown {
+                gap: 15px;
+            }
+            
+            .countdown-item {
+                min-width: 90px;
+                padding: 20px 12px;
+            }
+            
+            .countdown-value {
+                font-size: 2.4rem;
+            }
+            
+            .content-section {
+                flex-direction: column;
+            }
+            
+            .contact-details {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .contact-item {
+                width: 100%;
+                max-width: 350px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 25px 20px;
+            }
+            
+            .church-name {
+                font-size: 1.8rem;
+            }
+            
+            .maintenance-title {
+                font-size: 1.9rem;
+            }
+            
+            .logo-circle {
+                width: 85px;
+                height: 85px;
+                font-size: 2.4rem;
+            }
+            
+            .countdown {
+                gap: 10px;
+            }
+            
+            .countdown-item {
+                min-width: 75px;
+                padding: 18px 10px;
+            }
+            
+            .countdown-value {
+                font-size: 2.1rem;
+            }
+            
+            .maintenance-icon {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-container">
+                <div class="logo-circle">
+                    <!-- <i class="fas fa-church"></i> -->
+                     <img src="upload/logo.jpg" alt="Church of Uganda Logo" 
+                     style="width: 84px; height: auto; margin-left: 5px;">
+                </div>
+                <h1 class="church-name">DIOCESE OF SOROTI</h1>
+                <div class="church-subtitle">CHURCH OF UGANDA</div>
+            </div>
+            
+            <div class="maintenance-icon">
+                <i class="fas fa-tools"></i>
+            </div>
+            
+            <h2 class="maintenance-title">Website Under Maintenance</h2>
+            
+                <p class="maintenance-message">
+                Beloved brothers and sisters in Christ,  
+    As a diocese, we are humbly undertaking essential maintenance and upgrades to our website.
+    This work is being carried out with care and dedication to serve you better.
+    Our goal is to strengthen our digital platform for sharing news, events, and resources with our beloved community.
+    We thank you sincerely for your patience and prayers as we prepare a renewed online experience.
+                </p>
+                      
+        </div>
+        
+        
+        <div class="countdown-container">
+            <h3 class="countdown-title">We'll Be Back In:</h3>
+            <div class="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-value" id="days">00</div>
+                    <div class="countdown-label">Days</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="hours">00</div>
+                    <div class="countdown-label">Hours</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="minutes">00</div>
+                    <div class="countdown-label">Minutes</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="seconds">00</div>
+                    <div class="countdown-label">Seconds</div>
+                </div>
+            </div>
+        </div>
+        
+
+        
+        <div class="contact-info">
+            <h3 class="contact-title"><i class="fas fa-life-ring"></i> Need Assistance?</h3>
+            <div class="contact-details">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div class="contact-text">
+                        <div class="contact-label">Phone</div>
+                        <div>+256 781019062</div>
+                  
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-text">
+                        <div class="contact-label">Email</div>
+                        <div>info@coudioceseofsoroti.org</div>
+                
+                    </div>
+                </div>
+                <h2>Do Good and  You will Feel Good...</h2>
+              
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>&copy; 2026 Diocese of Soroti - Church of Uganda. All rights reserved.</p>
+           
+        </div>
+    </div>
+
+    <script>
+        // Set the date we're counting down to (December 23, 2024, 9:00 AM EAT)
+        const countDownDate = new Date("February 01, 2026 09:00:00").getTime();
+        
+        // Update the countdown every 1 second
+        const countdownFunction = setInterval(function() {
+            // Get today's date and time
+            const now = new Date().getTime();
+            
+            // Find the distance between now and the countdown date
+            const distance = countDownDate - now;
+            
+            // Time calculations for days, hours, minutes and seconds
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            // Display the result
+            document.getElementById("days").innerHTML = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerHTML = hours < 10 ? "0" + hours : hours;
+            document.getElementById("minutes").innerHTML = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("seconds").innerHTML = seconds < 10 ? "0" + seconds : seconds;
+            
+            // If the countdown is over, display a message
+            if (distance < 0) {
+                clearInterval(countdownFunction);
+                document.getElementById("days").innerHTML = "00";
+                document.getElementById("hours").innerHTML = "00";
+                document.getElementById("minutes").innerHTML = "00";
+                document.getElementById("seconds").innerHTML = "00";
+                
+                // Update the message
+                const countdownContainer = document.querySelector(".countdown-container");
+                countdownContainer.innerHTML = `
+                    <h3 class="countdown-title">Maintenance Complete!</h3>
+                    <p style="font-size: 1.2rem; margin-top: 15px; opacity: 0.9;">Our website is now live! Please refresh your browser to access the updated site.</p>
+                    <div style="margin-top: 20px; font-size: 3rem;">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <a href="/" style="display: inline-block; margin-top: 20px; padding: 10px 25px; background-color: white; color: var(--primary-blue); border-radius: 5px; text-decoration: none; font-weight: 600;">Go to Homepage</a>
+                `;
+            }
+        }, 1000);
+        
+        // Simple animation for the maintenance icon
+        const icon = document.querySelector('.maintenance-icon i');
+        setInterval(() => {
+            icon.style.transform = 'rotate(15deg)';
+            setTimeout(() => {
+                icon.style.transform = 'rotate(0deg)';
+            }, 300);
+        }, 4000);
+        
+        // Add hover effect to content cards
+        const cards = document.querySelectorAll('.content-card');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.boxShadow = '0 10px 25px rgba(31, 60, 136, 0.15)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.05)';
+            });
+        });
+    </script>
+</body>
+</html>
